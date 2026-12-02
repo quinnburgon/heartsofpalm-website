@@ -1,0 +1,41 @@
+/* All three photos sit in the same grid cell, then each is
+   sized and nudged into place. Percentages are of the page
+   width, so the layout holds at every screen size. */
+.collage {
+  display: grid;
+}
+
+/* The image plugin wraps each <img> in a <picture>. This makes the
+   wrapper "disappear" for layout, so the <img>s act as the grid items. */
+.collage picture {
+  display: contents;
+}
+
+.collage img {
+  grid-area: 1 / 1;
+  align-self: start;
+  display: block;
+  height: auto;
+}
+
+/* Your original photo, same spot as before */
+.collage-main {
+  width: 60%;
+  margin-left: 30%;
+}
+
+/* Overlaps the main photo's left edge, a bit lower */
+.collage-left {
+  width: 30%;
+  margin-left: 10%;
+  margin-top: 3%;
+  z-index: 2;
+}
+
+/* Overlaps the bottom right */
+.collage-right {
+  width: 25%;
+  margin-left: 73%;
+  margin-top: 21%;
+  z-index: 3;
+}

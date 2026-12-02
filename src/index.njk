@@ -1,0 +1,13 @@
+---
+layout: base.njk
+styles: [home.css, show-list.css, release.css, feed.css]
+---
+<div class="collage">
+    <img class="collage-main" src="/images/vibes/oranges.JPG" alt="mud" loading="eager" sizes="60vw">
+    <img class="collage-left" src="/images/vibes/mud.JPG" alt="oranges" loading="eager" sizes="30vw">
+    <img class="collage-right" src="/images/vibes/lonelytree.JPG" alt="lonely tree" loading="eager" sizes="25vw">
+</div>
+
+{% include "show-list.njk" %}
+
+{% include "feed.njk" %}

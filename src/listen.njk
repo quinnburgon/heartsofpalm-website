@@ -1,0 +1,10 @@
+---
+layout: base.njk
+title: Listen
+styles: [release.css, listen.css]
+---
+<div class="release-grid">
+    {% for release in feed | allReleases %}
+        {% include "release.njk" %}
+    {% endfor %}
+</div>

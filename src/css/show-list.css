@@ -1,0 +1,51 @@
+.show-list {
+  list-style: none;
+  width: 70%;
+  margin: 40px 0 40px 8%;
+  padding: 0;
+  font-size: clamp(14px, 2.2vw, 20px);
+}
+
+.show {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  padding: 0.4em 0;
+  color: var(--show-text);
+  text-decoration: none;
+}
+
+.show-date {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums; /* digits all the same width, so dates line up */
+}
+
+/* The dots: a long row of them, cut off to fill whatever space is left */
+.show-leader {
+  flex: 1;
+  min-width: 2em;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.show-leader::before {
+  content: "........................................................................................................................................................................................................";
+  letter-spacing: 0.15em;
+}
+
+.show-details {
+  text-align: right;
+}
+
+.show-place,
+.show-band {
+  color: var(--c);
+}
+
+/* Linked shows turn white on hover */
+a.show,
+
+a.show:hover,
+a.show:hover * {
+  color: white;
+}

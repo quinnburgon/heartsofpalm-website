@@ -1,0 +1,14 @@
+---
+layout: base.njk
+title: Shows
+styles: [show-list.css, shows.css]
+---
+{% include "show-list.njk" %}
+
+<div class="poster-grid">
+    {% for show in shows | upcoming %}{% if show.poster %}
+        {% if show.tickets %}<a class="poster" href="{{ show.tickets }}" target="_blank" rel="noopener">{% else %}<div class="poster">{% endif %}
+            <img src="/images/posters/{{ show.poster }}" alt="Poster for {{ show.date | shortDate }} at {{ show.venue }}" loading="lazy">
+        {% if show.tickets %}</a>{% else %}</div>{% endif %}
+    {% endif %}{% endfor %}
+</div>

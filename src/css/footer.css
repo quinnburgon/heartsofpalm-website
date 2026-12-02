@@ -1,0 +1,22 @@
+.site-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 60px 2vw 40px;
+  font-size: clamp(14px, 1.8vw, 18px);
+}
+
+.site-footer a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  opacity: 0.5;
+}
+
+.footer-label {
+  color: var(--show-text);
+  font-size: 0.8em;
+}

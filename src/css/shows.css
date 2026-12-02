@@ -1,0 +1,38 @@
+.poster-grid {
+  --gap: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--gap);
+  width: 70%;
+  margin: 20px 0 0 8%;
+}
+
+/* Three per row: a third of the width, minus the two gaps */
+.poster {
+  width: calc((100% - 2 * var(--gap)) / 3);
+}
+
+.poster img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+a.poster img {
+  transition: transform 0.3s ease;
+}
+
+a.poster:hover img {
+  transform: scale(0.98);
+}
+
+/* Phones: always two columns, using more of the screen width */
+@media (max-width: 600px) {
+  .poster-grid {
+    gap: 8px;
+    width: 94%;
+    margin: 20px auto 0;
+  }
+}
