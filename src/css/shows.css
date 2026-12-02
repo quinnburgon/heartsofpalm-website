@@ -14,6 +14,11 @@
   width: calc((100% - 2 * var(--gap)) / 3);
 }
 
+/* Only one poster? Give it real room instead of a third of the row */
+.poster:only-child {
+  width: min(100%, 420px);
+}
+
 .poster img {
   display: block;
   width: 100%;
@@ -28,11 +33,19 @@ a.poster:hover img {
   transform: scale(0.98);
 }
 
-/* Phones: always two columns, using more of the screen width */
+/* Phones: two per row, using more of the screen */
 @media (max-width: 600px) {
   .poster-grid {
-    gap: 8px;
-    width: 94%;
+    --gap: 10px;
+    width: 92%;
     margin: 20px auto 0;
+  }
+
+  .poster {
+    width: calc((100% - var(--gap)) / 2);
+  }
+
+  .poster:only-child {
+    width: 100%;
   }
 }
