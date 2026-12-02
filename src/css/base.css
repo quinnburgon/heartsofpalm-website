@@ -3,6 +3,11 @@
   --text: #877ec2;
   --accent: #e8d2c0;
   --font-heading: "Jost", sans-serif;
+  --palette-1: #d1495b;
+  --palette-2: #2a9d8f;
+  --palette-3: #e09f3e;
+  --palette-4: #3d5a80;
+  --palette-5: #6a994e;
 }
 
 body {
