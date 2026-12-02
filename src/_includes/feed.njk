@@ -1,16 +1,25 @@
 {# Edit items in src/_data/feed.js, not here. #}
 <div class="feed">
-  {% for item in feed %}
-    {% if item.type == "release" %}
-    <a class="feed-cover" href="{{ item.link }}" target="_blank" rel="noopener">
-      <img src="{{ item.cover }}" alt="{{ item.title }}" loading="lazy">
-    </a>
-    {% elif item.type == "video" %}
-    <div class="feed-video">
-      <iframe src="https://www.youtube-nocookie.com/embed/{{ item.youtube }}" title="{{ item.title }}"
-        loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-    </div>
-    {% endif %}
-  {% endfor %}
+    {% for item in feed %}
+        {% if item.type == "release" %}
+        <article class="feed-release">
+        <a class="feed-cover" href="{{ item.link }}" target="_blank" rel="noopener">
+            <img src="{{ item.cover }}" alt="{{ item.title }}" loading="lazy">
+        </a>
+        {% if item.tracks %}
+        <ol class="tracklist">
+            {% for track in item.tracks %}
+            <li>{{ track.title }} <span class="track-time">({{ track.time }})</span></li>
+            {% endfor %}
+        </ol>
+        {% endif %}
+        </article>
+        {% elif item.type == "video" %}
+        <div class="feed-video">
+            <iframe src="https://www.youtube-nocookie.com/embed/{{ item.youtube }}" title="{{ item.title }}"
+                loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        {% endif %}
+    {% endfor %}
 </div>
