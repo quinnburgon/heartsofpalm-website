@@ -1,10 +1,9 @@
 .site-header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding: 15px 20px;
+  align-items: baseline;
+  gap: 20px;
+  padding: 15px 2vw;
   color: var(--text);
 }
 
@@ -14,20 +13,16 @@
 }
 
 .site-title {
-  font-size: 40px;
+  font-size: clamp(28px, 6vw, 40px);
+  line-height: 1;
 }
 
 .site-nav {
   display: flex;
-  align-items: center;
-  gap: 18px;
-  font-size: 24px;
+  gap: 1.5em;
+  font-size: clamp(16px, 3vw, 22px);
 }
 
 .site-nav a:hover {
   opacity: 0.5;
-}
-
-.page-link {
-  font-size: 20px;
 }
