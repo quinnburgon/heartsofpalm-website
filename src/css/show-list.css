@@ -44,9 +44,6 @@
 
 /* Linked shows turn white on hover */
 a.show,
-a.show * {
-  transition: color 0.2s ease;
-}
 
 a.show:hover,
 a.show:hover * {
