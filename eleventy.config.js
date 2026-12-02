@@ -5,6 +5,9 @@ function today() {
     return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto" }).format(new Date());
 }
 
+const PALETTE_SIZE = 5;
+let lastColor = 0;
+
 export default function (eleventyConfig) {
     eleventyConfig.addPassthroughCopy("src/css");
     eleventyConfig.addPassthroughCopy("src/images");
@@ -41,6 +44,22 @@ export default function (eleventyConfig) {
         const latestAlbum = albumDates.at(-1);
         if (!latestAlbum) return items;
         return items.filter((item) => item.type !== "release" || item.date >= latestAlbum);
+    });
+
+    eleventyConfig.addFilter("allReleases", (items) =>
+        items
+            .filter((item) => item.type === "release")
+            .sort((a, b) => b.date.localeCompare(a.date))
+        );
+
+    // Random palette colour, never the same as the one before it
+    eleventyConfig.addShortcode("paletteColor", () => {
+        let n;
+        do {
+            n = Math.floor(Math.random() * PALETTE_SIZE) + 1;
+        } while (n === lastColor);
+        lastColor = n;
+        return `var(--palette-${n})`;
     });
 
     return {

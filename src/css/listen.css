@@ -1,0 +1,20 @@
+.release-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  align-items: start;
+  gap: 60px 40px;
+  width: 70%;
+  margin: 40px auto;
+}
+
+.release-grid .release-info {
+  margin-top: 16px;
+}
+
+/* Phones: one per row */
+@media (max-width: 700px) {
+  .release-grid {
+    grid-template-columns: 1fr;
+    width: 90%;
+  }
+}

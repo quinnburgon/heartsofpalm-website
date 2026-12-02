@@ -1,0 +1,17 @@
+{# One release: cover, title, tracklist. Used on Home and Listen.
+   Expects a variable called `release`. #}
+<article class="release">
+    <a class="release-cover" href="{{ release.link }}" target="_blank" rel="noopener">
+        <img src="{{ release.cover }}" alt="{{ release.title }} cover" loading="lazy">
+    </a>
+    <div class="release-info">
+        <h2 class="release-title">{{ release.title }} <span class="release-meta">({{ release.date.slice(0, 4) }}, {{ release.kind }})</span></h2>
+        {% if release.tracks %}
+        <ol class="tracklist">
+            {% for track in release.tracks %}
+            <li>{{ track.title }} <span class="track-time" style="--c: {% paletteColor %}">({{ track.time }})</span></li>
+            {% endfor %}
+        </ol>
+        {% endif %}
+    </div>
+</article>

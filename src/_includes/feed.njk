@@ -1,25 +1,10 @@
 {# Edit items in src/_data/feed.js, not here. #}
-{# Must match the number of --palette colours in base.css #}
-{% set paletteSize = 5 %}
 
 <div class="feed">
     {% for item in feed | featured %}
         {% if item.type == "release" %}
-        <article class="feed-release">
-            <a class="feed-cover" href="{{ item.link }}" target="_blank" rel="noopener">
-                <img src="{{ item.cover }}" alt="{{ item.title }} cover" loading="lazy">
-            </a>
-            <div class="release-info">
-                <h2 class="release-title">{{ item.title }} <span class="release-meta">({{ item.date.slice(0, 4) }}, {{ item.kind }})</span></h2>
-                {% if item.tracks %}
-                <ol class="tracklist">
-                    {% for track in item.tracks %}
-                    <li>{{ track.title }} <span class="track-time" style="--c: var(--palette-{{ loop.index0 % paletteSize + 1 }})">({{ track.time }})</span></li>
-                    {% endfor %}
-                </ol>
-                {% endif %}
-            </div>
-        </article>
+            {% set release = item %}
+            {% include "release.njk" %}
         {% elif item.type == "video" %}
         <div class="feed-video">
             <iframe src="https://www.youtube-nocookie.com/embed/{{ item.youtube }}" title="{{ item.title }}"

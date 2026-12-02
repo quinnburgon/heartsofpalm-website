@@ -1,6 +1,4 @@
 {# Edit shows in src/_data/shows.js, not here. #}
-{# Must match the number of --palette colours in base.css #}
-{% set paletteSize = 5 %}
 
 <ul class="show-list">
     {% for show in shows | upcoming %}
@@ -10,10 +8,10 @@
             <span class="show-date">{{ show.date | shortDate }}</span>
             <span class="show-leader" aria-hidden="true"></span>
             <span class="show-details">
-                <span class="show-place" style="--c: var(--palette-{{ i % paletteSize + 1 }})"><em>{{ show.city }}</em> / <strong>{{ show.venue }}</strong></span>
+                <span class="show-place" style="--c: {% paletteColor %}"><em>{{ show.city }}</em> / <strong>{{ show.venue }}</strong></span>
                 {% if show.bands and show.bands.length %}
                     with
-                    {% for band in show.bands %}{% if not loop.first %}{% if loop.last %} and {% else %}, {% endif %}{% endif %}<span class="show-band" style="--c: var(--palette-{{ (i + loop.index) % paletteSize + 1 }})">{{ band }}</span>{% endfor %}
+                    {% for band in show.bands %}{% if not loop.first %}{% if loop.last %} and {% else %}, {% endif %}{% endif %}<span class="show-band" style="--c: {% paletteColor %}">{{ band }}</span>{% endfor %}
                 {% endif %}
             </span>
         {% if show.tickets %}</a>{% else %}</div>{% endif %}

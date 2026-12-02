@@ -1,0 +1,31 @@
+.poster-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: start;
+  gap: 20px;
+  width: 70%;
+  margin: 20px 0 0 8%;
+}
+
+.poster img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+a.poster img {
+  transition: transform 0.3s ease;
+}
+
+a.poster:hover img {
+  transform: scale(0.98);
+}
+
+/* Phones: always two columns, using more of the screen width */
+@media (max-width: 600px) {
+  .poster-grid {
+    gap: 8px;
+    width: 94%;
+    margin: 20px auto 0;
+  }
+}
