@@ -1,0 +1,13 @@
+:root {
+  --bg: #e7e7e7;
+  --text: #877ec2;
+  --accent: #e8d2c0;
+  --font-heading: "Jost", sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-heading);
+}
