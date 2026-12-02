@@ -11,6 +11,8 @@ export default [
   {
     type: "release",
     title: "Chopping Down Trees",
+    kind: "album",
+    date: "2026-04-03",
     cover: "/images/covers/albumcover.png",
     link: "https://bfan.link/chopping-down-trees",
     tracks: [
@@ -33,6 +35,8 @@ export default [
   {
     type: "release",
     title: "Bad Mood / Westchester Bourne",
+    kind: "single",
+    date: "2026-03-13",
     cover: "/images/covers/bmwb-cover.png",
     link: "https://bfan.link/bad-mood-westchester-bourne",
     tracks: [
@@ -43,6 +47,8 @@ export default [
   {
     type: "release",
     title: "We Love You, Hearts of Palm",
+    kind: "ep",
+    date: "2024-08-02",
     cover: "/images/weloveHOP2.png",
     link: "https://heartsofpalmband.bandcamp.com/album/we-love-you-hearts-of-palm",
     tracks: [

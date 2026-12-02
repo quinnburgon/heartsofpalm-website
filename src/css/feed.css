@@ -6,15 +6,20 @@
   gap: 60px;
 }
 
+/* ---------- Release: cover + info side by side ---------- */
 .feed-release {
   display: flex;
   align-items: center;
   gap: 40px;
 }
 
-/* Every second release flips: cover on the right, tracklist on the left */
+/* Every second release flips: cover on the right */
 .feed-release:nth-of-type(even) {
   flex-direction: row-reverse;
+}
+
+.feed-release:nth-of-type(even) .release-info {
+  text-align: right;
 }
 
 .feed-cover {
@@ -33,19 +38,42 @@
   transform: scale(0.98);
 }
 
+/* ---------- Release info ---------- */
+.release-info {
+  color: var(-text);
+}
+
+.release-title {
+  margin: 0 0 0.8em;
+  font-weight: 400;
+  font-size: clamp(16px, 1.9vw, 21px);
+}
+
 .tracklist {
   list-style: none;
   margin: 0;
   padding: 0;
-  font-size: clamp(14px, 1.8vw, 18px);
+  font-size: clamp(13px, 1.4vw, 15px);
   line-height: 1.7;
 }
 
-.feed-release:nth-of-type(even) .tracklist {
-  text-align: right;
+.track-time {
+  color: var(--c);
 }
 
-/* Phones: stack cover above tracklist */
+/* ---------- Video ---------- */
+.feed-video {
+  aspect-ratio: 16 / 9;
+}
+
+.feed-video iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ---------- Phones: stack cover above info ---------- */
 @media (max-width: 700px) {
   .feed-release,
   .feed-release:nth-of-type(even) {
@@ -56,18 +84,8 @@
     width: 100%;
   }
 
-  .tracklist,
-  .feed-release:nth-of-type(even) .tracklist {
-    text-align: center;
+  .release-info,
+  .feed-release:nth-of-type(even) .release-info {
+    text-align: left;
   }
-}
-.feed-video {
-  aspect-ratio: 16 / 9;
-}
-
-.feed-video iframe {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: 0;
 }

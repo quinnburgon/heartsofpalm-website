@@ -32,6 +32,17 @@ export default function (eleventyConfig) {
         return `${month}/${day}/${year.slice(2)}`;
     });
 
+    // Hide releases older than the newest album. Videos always show.
+    eleventyConfig.addFilter("featured", (items) => {
+        const albumDates = items
+            .filter((item) => item.type === "release" && item.kind.toLowerCase() === "album")
+            .map((album) => album.date)
+            .sort();
+        const latestAlbum = albumDates.at(-1);
+        if (!latestAlbum) return items;
+        return items.filter((item) => item.type !== "release" || item.date >= latestAlbum);
+    });
+
     return {
         dir: { input: "src", output: "_site" },
     };
