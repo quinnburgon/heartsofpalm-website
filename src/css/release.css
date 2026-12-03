@@ -1,3 +1,14 @@
+/* Default layout: cover on top, info underneath.
+   Used on Listen, and on Home for phones. */
+.release-cover {
+  display: block;
+}
+
+.release-info {
+  color: var(--text);
+  margin-top: 16px;
+}
+
 .release-cover img {
   display: block;
   width: 100%;
