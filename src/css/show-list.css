@@ -43,8 +43,6 @@
 }
 
 /* Linked shows turn white on hover */
-a.show,
-
 a.show:hover,
 a.show:hover * {
   color: white;
