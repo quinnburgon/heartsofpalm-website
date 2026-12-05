@@ -6,7 +6,7 @@
   align-items: flex-start;
   gap: var(--gap);
   width: 70%;
-  margin: 20px 0 0 8%;
+  margin: 20px auto 0;
 }
 
 /* Three per row: a third of the width, minus the two gaps */
