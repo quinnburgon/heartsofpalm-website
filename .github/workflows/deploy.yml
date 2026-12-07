@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]          
   schedule: 
-    - cron: "17 9 * * *"      # daily rebuild (~4am MTL) so past shows drop off
+    - cron: "17 5,8,11 * * *"      # daily rebuild
   workflow_dispatch:    
 
 permissions:
