@@ -3,6 +3,7 @@
    width, so the layout holds at every screen size. */
 .collage {
   display: grid;
+  margin-bottom: 70px;
 }
 
 /* The image plugin wraps each <img> in a <picture>. This makes the
